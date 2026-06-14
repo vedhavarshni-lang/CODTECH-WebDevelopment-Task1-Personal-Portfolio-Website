@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vedha Varshni Portfolio</title>
+
+<style>
+
+/* =========================
+   GENERAL STYLING
+========================= */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f7fc;
+    color:#333;
+}
+
+/* =========================
+   HEADER SECTION
+========================= */
+header{
+    background:linear-gradient(135deg,#0077ff,#00c6ff);
+    color:white;
+    text-align:center;
+    padding:60px 20px;
+}
+
+/* Profile Image */
+.profile-img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    border:5px solid white;
+    object-fit:cover;
+    margin-bottom:15px;
+}
+
+/* =========================
+   SECTION DESIGN
+========================= */
+section{
+    background:white;
+    margin:30px auto;
+    width:80%;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#0077ff;
+    margin-bottom:15px;
+}
+
+/* =========================
+   SKILLS SECTION
+========================= */
+.skills{
+    display:flex;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.skill-box{
+    background:#0077ff;
+    color:white;
+    padding:10px 20px;
+    border-radius:25px;
+}
+
+/* =========================
+   PROJECT CARDS
+========================= */
+.project-container{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.project-card{
+    flex:1;
+    min-width:250px;
+    background:#f9f9f9;
+    border-radius:10px;
+    padding:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.project-card img{
+    width:100%;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+/* =========================
+   CONTACT SECTION
+========================= */
+.contact{
+    text-align:center;
+}
+
+.contact a{
+    color:#0077ff;
+    text-decoration:none;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+    text-align:center;
+    background:#222;
+    color:white;
+    padding:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER SECTION
+========================= -->
+<header>
+
+    <!-- Profile Image -->
+    <img src="profile.jpg" alt="Profile Photo" class="profile-img">
+
+    <h1>Vedha Varshni</h1>
+    <p>Web Developer | Student</p>
+
+</header>
+
+<!-- =========================
+     ABOUT ME SECTION
+========================= -->
+<section>
+
+    <h2>About Me</h2>
+
+    <p>
+        I am a passionate web developer interested in creating
+        responsive and user-friendly websites. I enjoy learning
+        new technologies and building modern web applications.
+    </p>
+
+</section>
+
+<!-- =========================
+     SKILLS SECTION
+========================= -->
+<section>
+
+    <h2>Skills</h2>
+
+    <div class="skills">
+
+        <div class="skill-box">HTML</div>
+        <div class="skill-box">CSS</div>
+        <div class="skill-box">JavaScript</div>
+        <div class="skill-box">Python</div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     PROJECTS SECTION
+========================= -->
+<section>
+
+    <h2>Projects</h2>
+
+    <div class="project-container">
+
+        <!-- Project Card 1 -->
+        <div class="project-card">
+
+            <img src="student.jpg" alt="Student Management System">
+
+            <h3>Student Management System</h3>
+
+            <p>
+                Developed using HTML, CSS and JavaScript
+                to manage student information efficiently.
+            </p>
+
+        </div>
+
+        <!-- Project Card 2 -->
+        <div class="project-card">
+
+            <img src="project2.jpg" alt="Portfolio Website">
+
+            <h3>Portfolio Website</h3>
+
+            <p>
+                Personal responsive portfolio website
+                showcasing skills and projects.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     VISUAL GALLERY SECTION
+========================= -->
+<section>
+
+    <h2>Project Visuals</h2>
+
+    <div class="project-container">
+
+        <img src="visual1.jpg" width="250">
+        <img src="visual2.jpg" width="250">
+        <img src="visual3.jpg" width="250">
+
+    </div>
+
+</section>
+
+<!-- =========================
+     CONTACT SECTION
+========================= -->
+<section class="contact">
+
+    <h2>Contact</h2>
+
+    <p>Email:
+        <a href="mailto:vedhavarshni@karunya.edu.in">
+            vedhavarshni@karunya.edu.in
+        </a>
+    </p>
+
+    <p>LinkedIn:
+        <a href="www.linkedin.com/in/vedha-varshni-s-5a73b33a0">
+            linkedin.com/in/vedha
+        </a>
+    </p>
+
+    <p>GitHub:
+        <a href="#">
+            github.com/vedha
+        </a>
+    </p>
+
+</section>
+
+<!-- =========================
+     FOOTER
+========================= -->
+<footer>
+
+    <p>
+        © 2026 Vedha Varshni | Portfolio Website
+    </p>
+
+</footer>
+
+</body>
+</html>

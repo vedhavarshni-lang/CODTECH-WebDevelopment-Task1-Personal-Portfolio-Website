@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelSphere Dashboard</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+html{
+scroll-behavior:smooth;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:#f4f7fb;
+color:#333;
+transition:.4s;
+}
+
+body.dark{
+background:#111827;
+color:white;
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:#0f172a;
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.navbar ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+.navbar ul li a{
+color:white;
+text-decoration:none;
+}
+
+.theme-btn{
+padding:10px 15px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.hero{
+height:90vh;
+background:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600');
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.hero-content{
+background:rgba(0,0,0,.55);
+padding:40px;
+border-radius:20px;
+text-align:center;
+color:white;
+}
+
+.hero-content h1{
+font-size:4rem;
+}
+
+.hero-content button{
+padding:12px 25px;
+background:#06b6d4;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin-top:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+✈ TravelSphere
+</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#flights">Flights</a></li>
+<li><a href="#hotels">Hotels</a></li>
+<li><a href="#tours">Tours</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+<button class="theme-btn" id="themeBtn">
+🌙
+</button>
+
+</nav>
+
+<section id="home" class="hero">
+
+<div class="hero-content">
+
+<h1>Explore The World</h1>
+
+<p>
+Book Flights, Hotels & Travel Packages
+</p>
+
+<button>
+Start Journey
+</button>
+
+</div>
+
+</section>
+
+<section class="stats">
+
+<div class="card">
+<h2>12K+</h2>
+<p>Bookings</p>
+</div>
+
+<div class="card">
+<h2>8K+</h2>
+<p>Customers</p>
+</div>
+
+<div class="card">
+<h2>150+</h2>
+<p>Destinations</p>
+</div>
+
+<div class="card">
+<h2>$2M</h2>
+<p>Revenue</p>
+</div>
+
+</section>
+<style>
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:50px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.section-title{
+text-align:center;
+font-size:2rem;
+margin:40px 0;
+}
+
+.gallery{
+padding:50px;
+}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.place{
+background:white;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 5px 20px rgba(0,0,0,.1);
+transition:.3s;
+}
+
+.place:hover{
+transform:scale(1.03);
+}
+
+.place img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.place h3{
+padding:15px;
+text-align:center;
+}
+
+.booking{
+padding:50px;
+text-align:center;
+}
+
+.booking input,
+.booking select{
+padding:12px;
+margin:10px;
+width:250px;
+border:1px solid #ccc;
+border-radius:10px;
+}
+
+.booking button{
+padding:12px 25px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+#result{
+margin-top:20px;
+font-weight:bold;
+}
+
+.dark .card,
+.dark .place{
+background:#1f2937;
+}
+
+</style>
+
+
+<!-- FLIGHTS SECTION -->
+
+<section id="flights" class="gallery">
+
+<h2 class="section-title">
+Popular Flights
+</h2>
+
+<div class="gallery-grid">
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600">
+<h3>New York</h3>
+</div>
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?w=600">
+<h3>London</h3>
+</div>
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1529074963764-98f45c47344b?w=600">
+<h3>Dubai</h3>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- HOTELS SECTION -->
+
+<section id="hotels" class="gallery">
+
+<h2 class="section-title">
+Luxury Hotels
+</h2>
+
+<div class="gallery-grid">
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600">
+<h3>Beach Resort</h3>
+</div>
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600">
+<h3>Mountain Hotel</h3>
+</div>
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?w=600">
+<h3>City Hotel</h3>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- TOURS SECTION -->
+
+<section id="tours" class="gallery">
+
+<h2 class="section-title">
+Tour Packages
+</h2>
+
+<div class="gallery-grid">
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600">
+<h3>Adventure Tour</h3>
+</div>
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600">
+<h3>Nature Tour</h3>
+</div>
+
+<div class="place">
+<img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600">
+<h3>Wildlife Tour</h3>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- BOOKING FORM -->
+
+<section class="booking">
+
+<h2 class="section-title">
+Book Your Trip
+</h2>
+
+<input
+type="text"
+id="destination"
+placeholder="Destination">
+
+<input
+type="date"
+id="date">
+
+<select id="package">
+
+<option>Standard</option>
+
+<option>Premium</option>
+
+<option>Luxury</option>
+
+</select>
+
+<br>
+
+<button onclick="bookTrip()">
+Book Now
+</button>
+
+<p id="result"></p>
+
+</section>
+<style>
+
+.analytics{
+padding:50px;
+}
+
+.testimonials{
+padding:50px;
+}
+
+.testimonial-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.testimonial{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+.dark .testimonial{
+background:#1f2937;
+}
+
+.contact{
+padding:50px;
+text-align:center;
+}
+
+.contact textarea{
+width:520px;
+height:120px;
+padding:15px;
+border-radius:10px;
+border:1px solid #ccc;
+margin-top:10px;
+}
+
+.contact button{
+padding:12px 25px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin-top:10px;
+}
+
+footer{
+background:#0f172a;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:50px;
+}
+
+@media(max-width:768px){
+
+.hero-content h1{
+font-size:2.5rem;
+}
+
+.navbar{
+flex-direction:column;
+gap:15px;
+}
+
+.navbar ul{
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.contact textarea{
+width:90%;
+}
+
+.booking input,
+.booking select{
+width:90%;
+}
+
+}
+
+</style>
+
+
+<!-- ANALYTICS -->
+
+<section class="analytics">
+
+<h2 class="section-title">
+Travel Analytics
+</h2>
+
+<canvas id="travelChart"></canvas>
+
+</section>
+
+
+<!-- TESTIMONIALS -->
+
+<section class="testimonials">
+
+<h2 class="section-title">
+Traveler Reviews
+</h2>
+
+<div class="testimonial-grid">
+
+<div class="testimonial">
+⭐⭐⭐⭐⭐
+<p>Excellent booking experience and beautiful UI.</p>
+</div>
+
+<div class="testimonial">
+⭐⭐⭐⭐⭐
+<p>Very responsive and easy to use dashboard.</p>
+</div>
+
+<div class="testimonial">
+⭐⭐⭐⭐⭐
+<p>Best travel booking website design.</p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact">
+
+<h2 class="section-title">
+Contact Us
+</h2>
+
+<input
+type="text"
+placeholder="Your Name">
+
+<input
+type="email"
+placeholder="Your Email">
+
+<br>
+
+<textarea
+placeholder="Your Message"></textarea>
+
+<br>
+
+<button>
+Send Message
+</button>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 TravelSphere Dashboard | Designed by Vedha Varshni
+</p>
+
+</footer>
+
+
+<script>
+
+/* Booking Function */
+
+function bookTrip(){
+
+let destination =
+document.getElementById("destination").value;
+
+let date =
+document.getElementById("date").value;
+
+let packageType =
+document.getElementById("package").value;
+
+if(destination==="" || date===""){
+
+alert("Please fill all details");
+
+return;
+
+}
+
+document.getElementById("result").innerHTML=
+
+`✅ Booking Confirmed<br>
+Destination: ${destination}<br>
+Date: ${date}<br>
+Package: ${packageType}`;
+
+}
+
+
+/* Dark Mode */
+
+document
+.getElementById("themeBtn")
+.addEventListener("click",()=>{
+
+document.body.classList.toggle("dark");
+
+});
+
+
+/* Travel Analytics Chart */
+
+const ctx =
+document.getElementById("travelChart");
+
+new Chart(ctx,{
+
+type:'bar',
+
+data:{
+
+labels:[
+'Paris',
+'Dubai',
+'Bali',
+'Maldives',
+'London'
+],
+
+datasets:[{
+
+label:'Bookings',
+
+data:[
+120,
+190,
+150,
+90,
+180
+],
+
+borderWidth:1
+
+}]
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
